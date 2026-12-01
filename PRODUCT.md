@@ -15,7 +15,7 @@ web
 static HTML/CSS/JS vanilla (sin frameworks, sin build step, sin `package.json`) desplegado en
 GitHub Pages. Decisión tomada por el brief del proyecto (SPEC.md): "HTML5 + CSS3 + JavaScript
 vanilla (sin frameworks, sin build)"; URL objetivo
-`https://jantercaza.github.io/paladar-3-2-1/`.
+`https://janterinsight.github.io/paladar-3-2-1/`.
 
 ## Users
 

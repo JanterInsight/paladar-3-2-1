@@ -60,7 +60,7 @@ disponible, el HTML estático sigue mostrando el mismo contenido.
 1. Crea el repo (p. ej. `paladar-3-2-1`) y sube esta carpeta.
 2. En **Settings → Pages → Build and deployment**: *Deploy from a branch*,
    rama `main`, carpeta `/ (root)`.
-3. Espera el deploy y abre `https://jantercaza.github.io/paladar-3-2-1/`.
+3. Espera el deploy y abre `https://janterinsight.github.io/paladar-3-2-1/`.
 
 Para **dominio propio** (fase alpha): crear `CNAME` con el dominio en la raíz del
 repo y añadir los registros DNS; GitHub Pages ya lo admite sin cambios de código.

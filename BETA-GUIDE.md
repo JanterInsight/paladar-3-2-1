@@ -76,7 +76,7 @@ Invocar `impeccable` para:
 - [ ] MVP completo, visible y navegable en móvil
 - [ ] Datos reales del informe (nada inventado)
 - [ ] Link WhatsApp verificado desde móvil (`wa.me/5359753413`)
-- [ ] URL pública de GitHub Pages funcionando (`https://jantercaza.github.io/paladar-3-2-1/`)
+- [ ] URL pública de GitHub Pages funcionando (`https://janterinsight.github.io/paladar-3-2-1/`)
 - [ ] `PENDIENTES-ALPHA.md` escrito con los TODO(alpha) del código
 - [ ] Listo para enviar el link al cliente como demo
 
