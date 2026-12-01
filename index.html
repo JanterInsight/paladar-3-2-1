@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Paladar 3.2.1 — Comida criolla y más en Guanabacoa, La Habana</title>
+  <meta name="description" content="Paladar en Guanabacoa, La Habana: comida criolla, cocina italiana, platos mexicanos, cocina asiática, carnes, mariscos, arroces y pizzas. Servicio a domicilio. Abierto todos los días de 11:00 a.m. a 10:00 p.m." />
+  <meta name="theme-color" content="#f5ead4" />
+
+  <!-- Open Graph / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CU" />
+  <meta property="og:title" content="Paladar 3.2.1 — Comida criolla y más en Guanabacoa" />
+  <meta property="og:description" content="Criolla, italiana, mexicana y asiática, carnes, mariscos, arroces y pizzas. A domicilio, abierto todos los días de 11:00 a.m. a 10:00 p.m." />
+  <meta property="og:url" content="https://jantercaza.github.io/paladar-3-2-1/" />
+  <meta property="og:image" content="https://jantercaza.github.io/paladar-3-2-1/assets/images/og-portada.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./css/main.css" />
+
+  <!-- Sin JavaScript: el menú móvil se muestra desplegado (divulgación) -->
+  <noscript>
+    <style>
+      .mobile-nav { display: block; }
+    </style>
+  </noscript>
+
+  <!-- Datos estructurados: negocio local -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Paladar 3.2.1",
+    "description": "Paladar en Guanabacoa, La Habana: comida criolla, cocina italiana, platos mexicanos, cocina asiática, carnes, mariscos, arroces y pizzas. Servicio a domicilio.",
+    "url": "https://jantercaza.github.io/paladar-3-2-1/",
+    "telephone": "+53 59753413",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Guanabacoa",
+      "addressLocality": "Guanabacoa",
+      "addressRegion": "La Habana",
+      "addressCountry": "CU"
+    },
+    "openingHours": "Mo-Su 11:00-22:00",
+    "servesCuisine": ["Cubana", "Italiana", "Mexicana", "Asiática"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- ================= CABECERA ================= -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio">
+        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="12" fill="#332014" />
+          <rect x="4.5" y="4.5" width="55" height="55" rx="9" fill="#f6ecd9" stroke="#c24c1b" stroke-width="3" />
+          <g transform="translate(14 16) scale(1.5)" fill="none" stroke="#c24c1b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="11" width="14" height="7.5" rx="2" />
+            <path d="M3.5 11h17" />
+            <path d="M12 8V6" />
+            <path d="M9 5.2c0-1.1 1-1.1 1-2.2" />
+            <path d="M15 5.2c0-1.1 1-1.1 1-2.2" />
+          </g>
+        </svg>
+        <span>
+          <span class="brand__name">Paladar 3.2.1</span>
+          <span class="brand__zone">Guanabacoa · La Habana</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#inicio">Inicio</a></li>
+          <li><a class="nav__link" href="#carta">La carta</a></li>
+          <li><a class="nav__link" href="#casa">La casa</a></li>
+          <li><a class="nav__link" href="#galeria">Fotos</a></li>
+          <li><a class="nav__link" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--wa site-header__cta"
+         data-wa="5359753413" href="https://wa.me/5359753413"
+         data-wa-mensaje="Hola Paladar 3.2.1, estoy en su página web y quiero pedir.">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.56 3.75 1.54 5.28L2 22l4.94-1.7a9.9 9.9 0 0 0 5.1 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.09-.45-4.37-1.24l-.31-.19-3.2 1.1 1.1-3.14-.2-.33a8.06 8.06 0 0 1-1.2-4.26c0-4.46 3.63-8.09 8.09-8.09 4.46 0 8.08 3.63 8.08 8.09 0 4.46-3.62 8.06-8.08 8.06Z"/><path d="M16.64 14.05c-.25-.13-1.4-.69-1.62-.77-.22-.08-.38-.13-.54.13-.16.25-.62.77-.76.93-.14.16-.28.18-.52.06-.25-.13-1.04-.38-1.98-1.22-.74-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.38-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.55-.41h-.46c-.16 0-.42.06-.64.3-.22.25-.85.83-.85 2.03s.87 2.35 1 2.51c.12.17 1.7 2.72 4.13 3.72 2.43 1 2.43.68 2.87.64.44-.04 1.42-.58 1.62-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.47-.29Z"/></svg>
+        Escríbenos
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir el menú">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="menu-movil">
+      <nav class="container" aria-label="Navegación en móvil">
+        <ul class="mobile-nav__list">
+          <li><a class="mobile-nav__link" href="#inicio">Inicio</a></li>
+          <li><a class="mobile-nav__link" href="#carta">La carta</a></li>
+          <li><a class="mobile-nav__link" href="#casa">La casa</a></li>
+          <li><a class="mobile-nav__link" href="#galeria">Fotos</a></li>
+          <li><a class="mobile-nav__link" href="#contacto">Contacto</a></li>
+          <li><a class="btn btn--wa btn--block" data-wa="5359753413" href="https://wa.me/5359753413" data-wa-mensaje="Hola Paladar 3.2.1, estoy en su página web y quiero pedir.">Escríbenos por WhatsApp</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO: LA HOJA DE MENÚ ================= -->
+    <section id="inicio" class="hero" aria-labelledby="hero-nombre">
+      <div class="container">
+        <div class="sheet">
+          <div class="hero__masthead">
+            <h1 class="hero__name" id="hero-nombre">Paladar 3.2.1</h1>
+            <p class="hero__setline">Paladar · Guanabacoa · La Habana</p>
+            <p class="hero__lead">
+              Comida criolla, cocina italiana, platos mexicanos, cocina asiática,
+              carnes, mariscos, arroces y pizzas. Come aquí o pídelo a domicilio.
+            </p>
+            <p class="hero__stamps">
+              <span class="stamp">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.2V12l3.2 2" /></svg>
+                Abierto todos los días · 11 a.m.–10 p.m.
+              </span>
+              <span class="stamp">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5h12l-1.2 9.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 9.5Z" /><path d="M9 9.5V7.2a3 3 0 0 1 6 0v2.3" /><path d="M10 13.5h4" /></svg>
+                Servicio a domicilio
+              </span>
+            </p>
+            <p class="hero__actions">
+              <a class="btn btn--wa hero__cta"
+                 data-wa="5359753413" href="https://wa.me/5359753413"
+                 data-wa-mensaje="Hola Paladar 3.2.1, estoy en su página web y quiero pedir.">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.56 3.75 1.54 5.28L2 22l4.94-1.7a9.9 9.9 0 0 0 5.1 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.09-.45-4.37-1.24l-.31-.19-3.2 1.1 1.1-3.14-.2-.33a8.06 8.06 0 0 1-1.2-4.26c0-4.46 3.63-8.09 8.09-8.09 4.46 0 8.08 3.63 8.08 8.09 0 4.46-3.62 8.06-8.08 8.06Z"/><path d="M16.64 14.05c-.25-.13-1.4-.69-1.62-.77-.22-.08-.38-.13-.54.13-.16.25-.62.77-.76.93-.14.16-.28.18-.52.06-.25-.13-1.04-.38-1.98-1.22-.74-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.38-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.55-.41h-.46c-.16 0-.42.06-.64.3-.22.25-.85.83-.85 2.03s.87 2.35 1 2.51c.12.17 1.7 2.72 4.13 3.72 2.43 1 2.43.68 2.87.64.44-.04 1.42-.58 1.62-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.47-.29Z"/></svg>
+                Escríbenos por WhatsApp
+              </a>
+              <a class="btn btn--ghost" href="#galeria">Ver las fotos</a>
+            </p>
+            <p class="hero__hint">
+              Nos escribes por WhatsApp y te atendemos directo, como en casa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LA CARTA ================= -->
+    <section id="carta" class="section section--tight" aria-labelledby="carta-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="carta-titulo">La carta</h2>
+          <p>Lo que se cocina en Paladar 3.2.1. Todo se puede pedir a domicilio.</p>
+        </div>
+
+        <div class="carta sheet">
+          <h3 class="carta__title">Menú del paladar</h3>
+          <hr class="carta__rule" />
+
+          <div id="carta-lista">
+            <!-- 01 -->
+            <div class="menu-line">
+              <div class="menu-line__num" data-bind="servicios.0.numero">01</div>
+              <div class="menu-line__icon" data-bind-svg="servicios.0.icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="11" width="14" height="7.5" rx="2" /><path d="M3.5 11h17" /><path d="M12 8V6" /><path d="M9 5.2c0-1.1 1-1.1 1-2.2" /><path d="M15 5.2c0-1.1 1-1.1 1-2.2" /></svg>
+              </div>
+              <div class="menu-line__body">
+                <div class="menu-line__titlerow">
+                  <h3 class="menu-line__title" data-bind="servicios.0.titulo">Comida criolla</h3>
+                  <span class="menu-line__leader" aria-hidden="true"></span>
+                  <span class="menu-line__star" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" focusable="false"><path d="M12 3.6l2.6 5.3 5.8.9-4.2 4.1 1 5.8L12 16.9l-5.2 2.8 1-5.8-4.2-4.1 5.8-.9L12 3.6Z" /></svg>
+                  </span>
+                  <span class="menu-line__meta" data-bind="servicios.0.meta">Especialidad de la casa</span>
+                </div>
+                <p class="menu-line__desc" data-bind="servicios.0.descripcion">
+                  Lo de siempre, como en casa: la sazón criolla de todos los días, al punto.
+                </p>
+              </div>
+            </div>
+            <!-- 02 -->
+            <div class="menu-line">
+              <div class="menu-line__num" data-bind="servicios.1.numero">02</div>
+              <div class="menu-line__icon" data-bind-svg="servicios.1.icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 3v4.5a2.5 2.5 0 0 0 5 0V3" /><path d="M14 3v4.5a2.5 2.5 0 0 0 5 0V3" /><path d="M9.5 10v11" /><path d="M14 10v3" /></svg>
+              </div>
+              <div class="menu-line__body">
+                <div class="menu-line__titlerow">
+                  <h3 class="menu-line__title" data-bind="servicios.1.titulo">Cocina italiana</h3>
+                  <span class="menu-line__leader" aria-hidden="true"></span>
+                  <span class="menu-line__meta" data-bind="servicios.1.meta">Para compartir</span>
+                </div>
+                <p class="menu-line__desc" data-bind="servicios.1.descripcion">
+                  Clásicos italianos, pastas y salsas para cuando apetece otro sabor.
+                </p>
+              </div>
+            </div>
+            <!-- 03 -->
+            <div class="menu-line">
+              <div class="menu-line__num" data-bind="servicios.2.numero">03</div>
+              <div class="menu-line__icon" data-bind-svg="servicios.2.icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4.5c1.4 0 2.6 1 2.6 2.6 0 3-1.9 6.2-4.8 8.3-1.5 1.1-3.4.6-4-1-.5-1.4.4-2.8 1.9-3.8 2-1.4 3.3-3.2 4.3-6.1Z" /><path d="M12 4.5c0-1.4.8-2.2 2.2-2.4" /></svg>
+              </div>
+              <div class="menu-line__body">
+                <div class="menu-line__titlerow">
+                  <h3 class="menu-line__title" data-bind="servicios.2.titulo">Platos mexicanos</h3>
+                  <span class="menu-line__leader" aria-hidden="true"></span>
+                  <span class="menu-line__meta" data-bind="servicios.2.meta">Bien servido</span>
+                </div>
+                <p class="menu-line__desc" data-bind="servicios.2.descripcion">
+                  Lo picosito y lo sabroso de la cocina mexicana, bien servido.
+                </p>
+              </div>
+            </div>
+            <!-- 04 -->
+            <div class="menu-line">
+              <div class="menu-line__num" data-bind="servicios.3.numero">04</div>
+              <div class="menu-line__icon" data-bind-svg="servicios.3.icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 11.5h16a8 8 0 0 1-16 0Z" /><path d="M9 11.5a3 3 0 0 1 6 0" /><path d="M14.5 3.5 18 9" /><path d="M18 3.5 15 9" /></svg>
+              </div>
+              <div class="menu-line__body">
+                <div class="menu-line__titlerow">
+                  <h3 class="menu-line__title" data-bind="servicios.3.titulo">Cocina asiática</h3>
+                  <span class="menu-line__leader" aria-hidden="true"></span>
+                  <span class="menu-line__meta" data-bind="servicios.3.meta">Sorprende</span>
+                </div>
+                <p class="menu-line__desc" data-bind="servicios.3.descripcion">
+                  Platos de oriente: arroces, salteados y sabores que sorprenden.
+                </p>
+              </div>
+            </div>
+            <!-- 05 -->
+            <div class="menu-line">
+              <div class="menu-line__num" data-bind="servicios.4.numero">05</div>
+              <div class="menu-line__icon" data-bind-svg="servicios.4.icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 12c3-4.2 6.6-6 9.5-6 2.4 0 4.3 1.2 5.5 2.6-1.2 1.4-3.1 2.6-5.5 2.6-2.9 0-6.5-1.8-9.5.8Z" /><path d="M20.5 8.6 22.5 12l-2 3.4" /><circle cx="7.5" cy="10.6" r="0.4" fill="currentColor" stroke="none" /></svg>
+              </div>
+              <div class="menu-line__body">
+                <div class="menu-line__titlerow">
+                  <h3 class="menu-line__title" data-bind="servicios.4.titulo">Carnes y mariscos</h3>
+                  <span class="menu-line__leader" aria-hidden="true"></span>
+                  <span class="menu-line__meta menu-line__meta--wa" data-bind="servicios.4.meta">A domicilio</span>
+                </div>
+                <p class="menu-line__desc" data-bind="servicios.4.descripcion">
+                  Todo tipo de carnes y mariscos, preparados como te gustan.
+                </p>
+              </div>
+            </div>
+            <!-- 06 -->
+            <div class="menu-line">
+              <div class="menu-line__num" data-bind="servicios.5.numero">06</div>
+              <div class="menu-line__icon" data-bind-svg="servicios.5.icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 4c4 3.2 7 9.2 7 13H5c0-3.8 3-9.8 7-13Z" /><circle cx="10" cy="11.5" r="1" /><circle cx="14.5" cy="13.5" r="1" /><path d="M8.5 15.5h7" /></svg>
+              </div>
+              <div class="menu-line__body">
+                <div class="menu-line__titlerow">
+                  <h3 class="menu-line__title" data-bind="servicios.5.titulo">Arroces y pizzas</h3>
+                  <span class="menu-line__leader" aria-hidden="true"></span>
+                  <span class="menu-line__meta menu-line__meta--wa" data-bind="servicios.5.meta">A domicilio</span>
+                </div>
+                <p class="menu-line__desc" data-bind="servicios.5.descripcion">
+                  Arroces para todos los gustos y pizzas saliendo del horno.
+                </p>
+              </div>
+            </div>
+            <!-- 07 -->
+            <div class="menu-line">
+              <div class="menu-line__num" data-bind="servicios.6.numero">07</div>
+              <div class="menu-line__icon" data-bind-svg="servicios.6.icono" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 9.5h12l-1.2 9.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 9.5Z" /><path d="M9 9.5V7.2a3 3 0 0 1 6 0v2.3" /><path d="M10 13.5h4" /></svg>
+              </div>
+              <div class="menu-line__body">
+                <div class="menu-line__titlerow">
+                  <h3 class="menu-line__title" data-bind="servicios.6.titulo">Servicio a domicilio</h3>
+                  <span class="menu-line__leader" aria-hidden="true"></span>
+                  <span class="menu-line__meta" data-bind="servicios.6.meta">Todos los días</span>
+                </div>
+                <p class="menu-line__desc" data-bind="servicios.6.descripcion">
+                  Te lo llevamos a donde estés; el costo del envío depende de la lejanía de tu residencia.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="carta__foot">
+            <p>Escríbenos por WhatsApp y te confirmamos disponibilidad y costo del envío.</p>
+            <a class="btn btn--wa"
+               data-wa="5359753413" href="https://wa.me/5359753413"
+               data-wa-mensaje="Hola Paladar 3.2.1, estoy en su página web y quiero pedir.">Pedir por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LA CASA ================= -->
+    <section id="casa" class="section" aria-labelledby="casa-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="casa-titulo">La casa</h2>
+          <p>Un paladar de barrio en Guanabacoa, con la mesa puesta para todo el que llegue.</p>
+        </div>
+
+        <div class="lacasa__grid">
+          <div class="lacasa__text">
+            <p>
+              Paladar 3.2.1 es un paladar de barrio en Guanabacoa, La Habana. En nuestra cocina
+              confluyen la comida criolla de siempre con la italiana, la mexicana y la asiática,
+              además de carnes, mariscos, arroces y pizzas.
+            </p>
+            <p>
+              Puedes comer con nosotros o pedir a domicilio: el costo del envío depende de la
+              lejanía de tu residencia. Estamos abiertos todos los días, de 11:00 a.m.
+              a 10:00 p.m.
+            </p>
+            <p>
+              Te atendemos directo, como en casa: nos escribes por WhatsApp y lo demás
+              lo ponemos nosotros.
+            </p>
+          </div>
+
+          <ul class="garantias">
+            <li class="garantias__item">
+              <span class="garantias__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.6l4.9 4.9L19.6 6.8" /></svg>
+              </span>
+              <div>
+                <h3>Cinco cocinas en un solo lugar</h3>
+                <p>Criolla, italiana, mexicana y asiática, más carnes y mariscos.</p>
+              </div>
+            </li>
+            <li class="garantias__item">
+              <span class="garantias__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.6l4.9 4.9L19.6 6.8" /></svg>
+              </span>
+              <div>
+                <h3>A domicilio</h3>
+                <p>Te lo llevamos a casa; el envío se ajusta a la lejanía.</p>
+              </div>
+            </li>
+            <li class="garantias__item">
+              <span class="garantias__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.6l4.9 4.9L19.6 6.8" /></svg>
+              </span>
+              <div>
+                <h3>Abierto todos los días</h3>
+                <p>De 11:00 a.m. a 10:00 p.m., llueva o salga el sol.</p>
+              </div>
+            </li>
+            <li class="garantias__item">
+              <span class="garantias__check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4.5 12.6l4.9 4.9L19.6 6.8" /></svg>
+              </span>
+              <div>
+                <h3>Atención de paladar</h3>
+                <p>Te atendemos directo, como en casa, por WhatsApp.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <hr class="cut-line" />
+
+    <!-- ================= GALERÍA ================= -->
+    <section id="galeria" class="section section--tight" aria-labelledby="galeria-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="galeria-titulo">Fotos</h2>
+          <p>Lo que encontrarás en Paladar 3.2.1. Toca una foto para verla más grande.</p>
+        </div>
+
+        <div class="gallery-grid" id="galeria-grid">
+          <button class="gallery-tile" type="button" data-gallery-trigger data-gallery-title="Comida criolla">
+            <img src="assets/images/demo-1.svg" data-bind-src="galeria.0.src" data-bind-attr="galeria.0.alt:alt" alt="Plato de comida criolla (imagen de referencia)" width="800" height="600" loading="lazy" decoding="async" />
+            <span class="gallery-tile__caption">
+              <span class="gallery-tile__name" data-bind="galeria.0.titulo">Comida criolla</span>
+              <span class="gallery-tile__note">Foto de referencia</span>
+            </span>
+          </button>
+          <button class="gallery-tile" type="button" data-gallery-trigger data-gallery-title="Cocina italiana">
+            <img src="assets/images/demo-2.svg" data-bind-src="galeria.1.src" data-bind-attr="galeria.1.alt:alt" alt="Plato de cocina italiana (imagen de referencia)" width="800" height="600" loading="lazy" decoding="async" />
+            <span class="gallery-tile__caption">
+              <span class="gallery-tile__name" data-bind="galeria.1.titulo">Cocina italiana</span>
+              <span class="gallery-tile__note">Foto de referencia</span>
+            </span>
+          </button>
+          <button class="gallery-tile" type="button" data-gallery-trigger data-gallery-title="Platos mexicanos">
+            <img src="assets/images/demo-3.svg" data-bind-src="galeria.2.src" data-bind-attr="galeria.2.alt:alt" alt="Plato mexicano (imagen de referencia)" width="800" height="600" loading="lazy" decoding="async" />
+            <span class="gallery-tile__caption">
+              <span class="gallery-tile__name" data-bind="galeria.2.titulo">Platos mexicanos</span>
+              <span class="gallery-tile__note">Foto de referencia</span>
+            </span>
+          </button>
+          <button class="gallery-tile" type="button" data-gallery-trigger data-gallery-title="Cocina asiática">
+            <img src="assets/images/demo-4.svg" data-bind-src="galeria.3.src" data-bind-attr="galeria.3.alt:alt" alt="Plato de cocina asiática (imagen de referencia)" width="800" height="600" loading="lazy" decoding="async" />
+            <span class="gallery-tile__caption">
+              <span class="gallery-tile__name" data-bind="galeria.3.titulo">Cocina asiática</span>
+              <span class="gallery-tile__note">Foto de referencia</span>
+            </span>
+          </button>
+          <button class="gallery-tile" type="button" data-gallery-trigger data-gallery-title="Carnes">
+            <img src="assets/images/demo-5.svg" data-bind-src="galeria.4.src" data-bind-attr="galeria.4.alt:alt" alt="Preparación de carnes (imagen de referencia)" width="800" height="600" loading="lazy" decoding="async" />
+            <span class="gallery-tile__caption">
+              <span class="gallery-tile__name" data-bind="galeria.4.titulo">Carnes</span>
+              <span class="gallery-tile__note">Foto de referencia</span>
+            </span>
+          </button>
+          <button class="gallery-tile" type="button" data-gallery-trigger data-gallery-title="Mariscos">
+            <img src="assets/images/demo-6.svg" data-bind-src="galeria.5.src" data-bind-attr="galeria.5.alt:alt" alt="Preparación de mariscos (imagen de referencia)" width="800" height="600" loading="lazy" decoding="async" />
+            <span class="gallery-tile__caption">
+              <span class="gallery-tile__name" data-bind="galeria.5.titulo">Mariscos</span>
+              <span class="gallery-tile__note">Foto de referencia</span>
+            </span>
+          </button>
+          <button class="gallery-tile" type="button" data-gallery-trigger data-gallery-title="Arroces">
+            <img src="assets/images/demo-7.svg" data-bind-src="galeria.6.src" data-bind-attr="galeria.6.alt:alt" alt="Arroz preparado (imagen de referencia)" width="800" height="600" loading="lazy" decoding="async" />
+            <span class="gallery-tile__caption">
+              <span class="gallery-tile__name" data-bind="galeria.6.titulo">Arroces</span>
+              <span class="gallery-tile__note">Foto de referencia</span>
+            </span>
+          </button>
+          <button class="gallery-tile" type="button" data-gallery-trigger data-gallery-title="Pizzas">
+            <img src="assets/images/demo-8.svg" data-bind-src="galeria.7.src" data-bind-attr="galeria.7.alt:alt" alt="Pizza recién salida del horno (imagen de referencia)" width="800" height="600" loading="lazy" decoding="async" />
+            <span class="gallery-tile__caption">
+              <span class="gallery-tile__name" data-bind="galeria.7.titulo">Pizzas</span>
+              <span class="gallery-tile__note">Foto de referencia</span>
+            </span>
+          </button>
+          <button class="gallery-tile" type="button" data-gallery-trigger data-gallery-title="A domicilio">
+            <img src="assets/images/demo-9.svg" data-bind-src="galeria.8.src" data-bind-attr="galeria.8.alt:alt" alt="Servicio a domicilio (imagen de referencia)" width="800" height="600" loading="lazy" decoding="async" />
+            <span class="gallery-tile__caption">
+              <span class="gallery-tile__name" data-bind="galeria.8.titulo">A domicilio</span>
+              <span class="gallery-tile__note">Foto de referencia</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- TODO(alpha): reemplazar por las fotos reales del local y de los platos -->
+        <p class="gallery__note">
+          Las imágenes de esta sección son ilustraciones de referencia: aquí irán las fotos
+          reales de los platos y del local.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO Y UBICACIÓN ================= -->
+    <section id="contacto" class="section" aria-labelledby="contacto-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="contacto-titulo">Contacto y ubicación</h2>
+          <p>Escríbenos por WhatsApp, déjanos un mensaje o ven a visitarnos a Guanabacoa.</p>
+        </div>
+
+        <div class="contacto__grid">
+          <div>
+            <div class="contacto__canales">
+              <div class="canal">
+                <span class="canal__label">Escríbenos por WhatsApp</span>
+                <a class="canal__numero" data-wa="5359753413" href="https://wa.me/5359753413" data-wa-mensaje="Hola Paladar 3.2.1, estoy en su página web y quiero pedir.">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.56 3.75 1.54 5.28L2 22l4.94-1.7a9.9 9.9 0 0 0 5.1 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.09-.45-4.37-1.24l-.31-.19-3.2 1.1 1.1-3.14-.2-.33a8.06 8.06 0 0 1-1.2-4.26c0-4.46 3.63-8.09 8.09-8.09 4.46 0 8.08 3.63 8.08 8.09 0 4.46-3.62 8.06-8.08 8.06Z"/><path d="M16.64 14.05c-.25-.13-1.4-.69-1.62-.77-.22-.08-.38-.13-.54.13-.16.25-.62.77-.76.93-.14.16-.28.18-.52.06-.25-.13-1.04-.38-1.98-1.22-.74-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.38-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.55-.41h-.46c-.16 0-.42.06-.64.3-.22.25-.85.83-.85 2.03s.87 2.35 1 2.51c.12.17 1.7 2.72 4.13 3.72 2.43 1 2.43.68 2.87.64.44-.04 1.42-.58 1.62-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.47-.29Z"/></svg>
+                  <span data-bind="contacto.whatsapp.numero">+53 5 9753413</span>
+                </a>
+                <p class="form__note">Contáctanos también por otros números:</p>
+                <p class="canal__altos">
+                  <a data-wa="5377955188" href="https://wa.me/5377955188" data-wa-mensaje="Hola Paladar 3.2.1, estoy en su página web y quiero pedir." data-bind="contacto.contactosAlternos.0.numero">+53 77955188</a>
+                  <a data-wa="5377957365" href="https://wa.me/5377957365" data-wa-mensaje="Hola Paladar 3.2.1, estoy en su página web y quiero pedir." data-bind="contacto.contactosAlternos.1.numero">+53 77957365</a>
+                  <a data-wa="5377975826" href="https://wa.me/5377975826" data-wa-mensaje="Hola Paladar 3.2.1, estoy en su página web y quiero pedir." data-bind="contacto.contactosAlternos.2.numero">+53 77975826</a>
+                </p>
+              </div>
+              <div class="canal">
+                <span class="canal__label">Correo y redes sociales</span>
+                <p class="form__note">Pendientes de confirmar con el negocio; se publican en cuanto los comparta.</p>
+              </div>
+            </div>
+
+            <!-- Formulario sin backend: valida y compone el mensaje -->
+            <form class="form" id="contacto-form" data-wa-numero="5359753413" novalidate>
+              <h3 class="form__title">Déjanos tu mensaje</h3>
+              <div class="field" data-campo="nombre">
+                <label class="field__label" for="campo-nombre">Nombre</label>
+                <input id="campo-nombre" name="nombre" type="text" autocomplete="name" required minlength="3" placeholder="Tu nombre" />
+                <span class="field__error" role="alert"></span>
+              </div>
+              <div class="field" data-campo="telefono">
+                <label class="field__label" for="campo-telefono">Teléfono</label>
+                <input id="campo-telefono" name="telefono" type="tel" autocomplete="tel" required placeholder="Ej.: +53 5 9999999" />
+                <span class="field__error" role="alert"></span>
+              </div>
+              <div class="field" data-campo="email">
+                <label class="field__label" for="campo-email">Correo <span class="field__optional">(opcional)</span></label>
+                <input id="campo-email" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+                <span class="field__error" role="alert"></span>
+              </div>
+              <div class="field" data-campo="mensaje">
+                <label class="field__label" for="campo-mensaje">Mensaje</label>
+                <textarea id="campo-mensaje" name="mensaje" required minlength="10" placeholder="¿Qué te apetece pedir o reservar?"></textarea>
+                <span class="field__error" role="alert"></span>
+              </div>
+              <button class="btn btn--wa" type="submit">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.56 3.75 1.54 5.28L2 22l4.94-1.7a9.9 9.9 0 0 0 5.1 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.09-.45-4.37-1.24l-.31-.19-3.2 1.1 1.1-3.14-.2-.33a8.06 8.06 0 0 1-1.2-4.26c0-4.46 3.63-8.09 8.09-8.09 4.46 0 8.08 3.63 8.08 8.09 0 4.46-3.62 8.06-8.08 8.06Z"/><path d="M16.64 14.05c-.25-.13-1.4-.69-1.62-.77-.22-.08-.38-.13-.54.13-.16.25-.62.77-.76.93-.14.16-.28.18-.52.06-.25-.13-1.04-.38-1.98-1.22-.74-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.38-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.55-.41h-.46c-.16 0-.42.06-.64.3-.22.25-.85.83-.85 2.03s.87 2.35 1 2.51c.12.17 1.7 2.72 4.13 3.72 2.43 1 2.43.68 2.87.64.44-.04 1.42-.58 1.62-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.47-.29Z"/></svg>
+                Enviar por WhatsApp
+              </button>
+              <p class="form__note">Al enviar se abre WhatsApp con tu mensaje ya escrito. Nada se guarda en este servidor.</p>
+              <p class="form__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div>
+            <div class="mapa-frame">
+              <iframe
+                title="Mapa de ubicación de Paladar 3.2.1 en Guanabacoa, La Habana"
+                src="https://maps.google.com/maps?q=Guanabacoa%2C%20La%20Habana%2C%20Cuba&z=15&output=embed"
+                data-bind-src="ubicacion.mapaEmbed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
+            </div>
+            <p class="mapa-fallback">
+              Si el mapa no carga,
+              <a href="https://www.google.com/maps/search/?api=1&query=Guanabacoa%2C%20La%20Habana%2C%20Cuba"
+                 data-bind-href="ubicacion.mapaEnlace"
+                 target="_blank" rel="noopener">ver Guanabacoa en Google Maps</a>.
+            </p>
+
+            <div class="horario-block">
+              <h3>Dónde y cuándo</h3>
+              <dl>
+                <dt>Dirección</dt>
+                <dd data-bind="ubicacion.direccion">Guanabacoa, La Habana</dd>
+                <dt>Horario</dt>
+                <dd><span data-bind="horario.resumen">Abierto todos los días</span>, <span data-bind="horario.detalle">11:00 a.m. – 10:00 p.m.</span></dd>
+                <dt>Envíos</dt>
+                <dd>A domicilio; el costo depende de la lejanía.</dd>
+              </dl>
+            </div>
+
+            <!-- TODO(alpha): integrar calendario de reservas/citas online aquí -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PIE ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Paladar 3.2.1</h3>
+          <p>Comida criolla y más, en Guanabacoa, La Habana. Servicio a domicilio, abierto todos los días de 11:00 a.m. a 10:00 p.m.</p>
+        </div>
+        <div>
+          <h3>Ir a</h3>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#carta">La carta</a></li>
+            <li><a href="#casa">La casa</a></li>
+            <li><a href="#galeria">Fotos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <ul>
+            <li><a data-wa="5359753413" href="https://wa.me/5359753413" data-wa-mensaje="Hola Paladar 3.2.1, estoy en su página web y quiero pedir.">WhatsApp: +53 5 9753413</a></li>
+            <li>Guanabacoa, La Habana</li>
+            <li>Todos los días, 11 a.m.–10 p.m.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <p>© <span id="anio">2026</span> Paladar 3.2.1. Todos los derechos reservados.</p>
+        <p>Aviso de privacidad: este sitio no almacena datos personales; el formulario usa tus propios canales (WhatsApp o correo).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-float" data-wa="5359753413" href="https://wa.me/5359753413" data-wa-mensaje="Hola Paladar 3.2.1, estoy en su página web y quiero pedir." aria-label="Escríbenos por WhatsApp">
+    <svg class="wa-float__icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.56 3.75 1.54 5.28L2 22l4.94-1.7a9.9 9.9 0 0 0 5.1 1.4c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2Zm0 17.9c-1.6 0-3.09-.45-4.37-1.24l-.31-.19-3.2 1.1 1.1-3.14-.2-.33a8.06 8.06 0 0 1-1.2-4.26c0-4.46 3.63-8.09 8.09-8.09 4.46 0 8.08 3.63 8.08 8.09 0 4.46-3.62 8.06-8.08 8.06Z"/><path d="M16.64 14.05c-.25-.13-1.4-.69-1.62-.77-.22-.08-.38-.13-.54.13-.16.25-.62.77-.76.93-.14.16-.28.18-.52.06-.25-.13-1.04-.38-1.98-1.22-.74-.66-1.23-1.47-1.37-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.29.38-.43.12-.15.16-.25.25-.42.08-.16.04-.31-.02-.44-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.55-.41h-.46c-.16 0-.42.06-.64.3-.22.25-.85.83-.85 2.03s.87 2.35 1 2.51c.12.17 1.7 2.72 4.13 3.72 2.43 1 2.43.68 2.87.64.44-.04 1.42-.58 1.62-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.47-.29Z"/></svg>
+    <span class="wa-float__label">Escríbenos por WhatsApp</span>
+  </a>
+
+  <!-- TODO(alpha): Google Analytics u otro medidor de visitas -->
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,678 @@
+/* ==========================================================================
+   Componentes — cabecera, navegación, botones, sellos, formulario,
+   lightbox, WhatsApp flotante, pie
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Cabecera sticky: franja de papel con línea de corte inferior
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: rgb(245 234 212 / 0.92);
+  backdrop-filter: saturate(1.1) blur(6px);
+  border-bottom: 2px dashed var(--color-ink-line);
+  /* Safe area: notch/status bar en modo standalone (0 en navegador normal) */
+  padding-top: max(env(safe-area-inset-top), 0px);
+  transition: box-shadow var(--dur-mid) var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 10px 24px -18px rgb(51 32 20 / 0.55);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4.25rem;
+  /* Safe area: notch en landscape / modo standalone */
+  padding-left: max(env(safe-area-inset-left), 0px);
+  padding-right: max(env(safe-area-inset-right), 0px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: var(--color-ink);
+  min-width: 0;
+}
+
+.brand__mark {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-md);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.brand__zone {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  margin-top: 2px;
+}
+
+/* Móviles muy estrechos (≤320px): la zona del brand se oculta y el hueco se
+   aprieta. Va DESPUÉS de la regla base: con igual especificidad, el orden
+   del documento decide el ganador. */
+@media (max-width: 20em) {
+  .site-header__inner {
+    gap: var(--space-2);
+  }
+  .brand__zone {
+    display: none;
+  }
+}
+
+/* Navegación de escritorio */
+.nav {
+  display: none;
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  list-style: none;
+  padding: 0;
+}
+
+.nav__link {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  text-decoration: none;
+  padding: var(--space-1) 0;
+  border-bottom: 2px solid transparent;
+}
+
+.nav__link:hover,
+.nav__link[aria-current="true"] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent-strong);
+}
+
+/* Especificidad reforzada: .site-header .site-header__cta gana a .btn (0,1,0) */
+.site-header .site-header__cta {
+  display: none;
+}
+
+/* Botón hamburguesa */
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 var(--space-3);
+  background: var(--color-sheet);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  display: block;
+  height: 2px;
+  background: var(--color-ink);
+  transition: transform var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) linear;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Panel móvil: hoja que cae bajo la cabecera. Oculto por defecto (lo abre
+   la hamburguesa con JS). Sin JS se revela vía <noscript> en el HTML. */
+.mobile-nav {
+  display: none;
+  border-top: 2px dashed var(--color-ink-line);
+  background: var(--color-sheet);
+}
+
+.mobile-nav.is-open {
+  display: block;
+}
+
+.mobile-nav__list {
+  list-style: none;
+  padding: var(--space-4) 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.mobile-nav__link {
+  display: block;
+  padding: var(--space-3) var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--color-ink-line);
+}
+
+.mobile-nav__link:hover {
+  color: var(--color-accent-strong);
+}
+
+@media (min-width: 60em) {
+  .nav {
+    display: block;
+  }
+  .site-header .site-header__cta {
+    display: inline-flex;
+  }
+  .nav-toggle,
+  .mobile-nav {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Botones
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  padding: 0.8rem 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) linear,
+    border-color var(--dur-fast) linear;
+}
+
+.btn svg {
+  flex: none;
+}
+
+.btn--wa {
+  background: var(--color-wa);
+  color: #fff;
+  box-shadow: var(--shadow-stamp);
+}
+
+.btn--wa:hover {
+  background: #1a8f45;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 0 rgb(51 32 20 / 0.1), 0 14px 26px -10px rgb(20 128 60 / 0.55);
+}
+
+.btn--wa:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn--ink {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  background: transparent;
+}
+
+.btn--ink:hover {
+  background: var(--color-ink);
+  color: var(--color-sheet);
+}
+
+.btn--ghost {
+  padding-inline: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn--ghost:hover {
+  text-decoration-thickness: 2px;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Sellos y etiquetas (tinta impresa)
+   -------------------------------------------------------------------------- */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.4rem 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xs);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+  background: rgb(194 76 27 / 0.07);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  transform: rotate(-1.5deg);
+}
+
+.stamp--straight {
+  transform: none;
+}
+
+.stamp svg {
+  flex: none;
+}
+
+/* Línea de corte (tiquet de teléfono / papel perforado) */
+.cut-line {
+  position: relative;
+  height: 0;
+  margin-block: var(--space-10);
+  border: 0;
+  border-top: 2px dashed var(--color-ink-line-strong);
+}
+
+.cut-line::before,
+.cut-line::after {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 2px dashed var(--color-ink-line-strong);
+}
+
+.cut-line::before {
+  left: -0.6rem;
+}
+
+.cut-line::after {
+  right: -0.6rem;
+}
+
+/* Con merma: muescas dentro del papel, sin desbordar el viewport */
+@media (max-width: 30em) {
+  .cut-line::before {
+    left: 0;
+  }
+  .cut-line::after {
+    right: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Formulario (formulario impreso: líneas, no cajas)
+   -------------------------------------------------------------------------- */
+.form {
+  display: grid;
+  gap: var(--space-5);
+  /* Padding fluido: menos aire en móviles estrechos */
+  padding: clamp(var(--space-4), 4vw, var(--space-6));
+  background: var(--color-sheet);
+  border: var(--border-hair);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sheet);
+}
+
+@media (max-width: 22.5em) {
+  .form {
+    gap: var(--space-4);
+  }
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+}
+
+.field__optional {
+  font-weight: 400;
+  color: var(--color-ink-soft);
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.55rem 0.2rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--color-ink-line-strong);
+  border-radius: 0;
+  transition: border-color var(--dur-fast) linear,
+    background-color var(--dur-fast) linear;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-bottom-color: var(--color-ink-soft);
+}
+
+/* El reset de outline se limita a navegadores CON :focus-visible:
+   en los antiguos la regla es inválida y recuperan el outline por defecto. */
+.field input:focus:not(:focus-visible),
+.field textarea:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-bottom-color: var(--color-accent);
+  background: rgb(194 76 27 / 0.05);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.field textarea {
+  min-height: 6.5rem;
+  resize: vertical;
+}
+
+.field__error {
+  display: none;
+  font-size: var(--text-sm);
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.field.has-error .field__error {
+  display: block;
+}
+
+.field.has-error input,
+.field.has-error textarea {
+  border-bottom-color: var(--color-error);
+}
+
+.form__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-md);
+  letter-spacing: 0.01em;
+}
+
+.form__note {
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+.form__status {
+  display: none;
+  padding: var(--space-4);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  background: rgb(194 76 27 / 0.06);
+  color: var(--color-accent-strong);
+  font-weight: 600;
+}
+
+.form__status.is-visible {
+  display: block;
+}
+
+/* Texto de ayuda de los campos, teñido desde la paleta (sin opacidad: AA) */
+::placeholder {
+  color: var(--color-ink-soft);
+}
+
+.field input:-webkit-autofill,
+.field textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-ink);
+  box-shadow: 0 0 0 100px var(--color-sheet) inset;
+}
+
+/* --------------------------------------------------------------------------
+   Lightbox (modal de galería)
+   -------------------------------------------------------------------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background: rgb(51 32 20 / 0.82);
+}
+
+.lightbox.is-open {
+  display: flex;
+}
+
+.lightbox__figure {
+  display: grid;
+  gap: var(--space-4);
+  max-width: min(58rem, 100%);
+  margin: 0;
+}
+
+.lightbox__frame {
+  background: var(--color-sheet);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sheet);
+}
+
+.lightbox__image {
+  max-height: min(72vh, 40rem);
+  width: auto;
+  margin-inline: auto;
+}
+
+.lightbox__caption {
+  color: var(--color-paper);
+  text-align: center;
+  font-size: var(--text-sm);
+}
+
+.lightbox__caption b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  color: #fff;
+}
+
+.lightbox__btn {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) linear;
+}
+
+.lightbox__btn:hover {
+  transform: scale(1.06);
+  background: #fff;
+}
+
+.lightbox__btn--close {
+  top: var(--space-4);
+  right: var(--space-4);
+}
+
+.lightbox__btn--prev {
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__btn--next {
+  right: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox__btn--prev:hover,
+.lightbox__btn--next:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   Botón flotante de WhatsApp
+   -------------------------------------------------------------------------- */
+.wa-float {
+  position: fixed;
+  right: max(var(--space-4), env(safe-area-inset-right));
+  bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  z-index: var(--z-float);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.8rem 1.2rem;
+  background: var(--color-wa);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 0 rgb(51 32 20 / 0.12), 0 16px 32px -12px rgb(20 128 60 / 0.6);
+  transition: transform var(--dur-mid) var(--ease-out),
+    box-shadow var(--dur-mid) var(--ease-out),
+    padding var(--dur-mid) var(--ease-out);
+}
+
+.wa-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 0 rgb(51 32 20 / 0.12), 0 22px 40px -12px rgb(20 128 60 / 0.7);
+}
+
+.wa-float__label {
+  white-space: nowrap;
+}
+
+.wa-float__icon {
+  flex: none;
+}
+
+/* Estado compacto junto al pie: solo icono */
+.wa-float.is-compact {
+  padding: 0.8rem;
+}
+
+.wa-float.is-compact .wa-float__label {
+  display: none;
+}
+
+/* Teléfonos (≤480px): solo icono. La versión con etiqueta mide ~220px y en un
+   viewport estrecho se solapa con el CTA del hero; el icono no. La accesibilidad
+   la cubre el aria-label del enlace. Desde tablet vuelve la etiqueta. */
+@media (max-width: 30em) {
+  .wa-float {
+    padding: 0.8rem;
+  }
+  .wa-float .wa-float__label {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Pie de página
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-top: 2px dashed var(--color-ink-line);
+}
+
+.site-footer a {
+  color: var(--color-paper);
+}
+
+.site-footer a:hover {
+  color: #fff;
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-12) var(--space-8);
+}
+
+.footer-grid h3 {
+  font-size: var(--text-md);
+  margin-bottom: var(--space-3);
+}
+
+.footer-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.footer-legal {
+  border-top: 1px solid rgb(245 234 212 / 0.25);
+  padding-block: var(--space-6);
+  /* Espacio extra abajo para que el botón flotante no tape el aviso legal */
+  padding-bottom: max(var(--space-12), env(safe-area-inset-bottom));
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: rgb(245 234 212 / 0.8);
+}
+
+@media (min-width: 48em) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .footer-legal {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}

@@ -1,0 +1,8 @@
+/* ==========================================================================
+   main.css — importa el sistema en orden. Único CSS enlazado por index.html.
+   ========================================================================== */
+
+@import url("tokens.css");
+@import url("base.css");
+@import url("components.css");
+@import url("sections.css");

@@ -1,0 +1,582 @@
+/* ==========================================================================
+   Secciones — hero (hoja de menú), carta, la casa, galería, contacto, mapa
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Un solo momento de movimiento: la hoja cae sobre la mesa y las líneas
+   de la carta entran escalonadas. Nada más se anima.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .sheet {
+    animation: hoja-cae 560ms var(--ease-out) both;
+  }
+
+  .carta .menu-line {
+    animation: linea-entra 420ms var(--ease-out) both;
+  }
+
+  .carta .menu-line:nth-of-type(1) { animation-delay: 40ms; }
+  .carta .menu-line:nth-of-type(2) { animation-delay: 90ms; }
+  .carta .menu-line:nth-of-type(3) { animation-delay: 140ms; }
+  .carta .menu-line:nth-of-type(4) { animation-delay: 190ms; }
+  .carta .menu-line:nth-of-type(5) { animation-delay: 240ms; }
+  .carta .menu-line:nth-of-type(6) { animation-delay: 290ms; }
+  .carta .menu-line:nth-of-type(7) { animation-delay: 340ms; }
+}
+
+@keyframes hoja-cae {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes linea-entra {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* --------------------------------------------------------------------------
+   Hero: la hoja impresa con lo que se come aquí
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: var(--space-10) var(--space-section);
+}
+
+.sheet {
+  position: relative;
+  background: var(--color-sheet);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sheet);
+  padding: clamp(var(--space-5), 4vw, var(--space-10));
+}
+
+/* Borde impreso interior, como trama de imprenta */
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed var(--color-ink-line);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.hero__masthead {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.hero__name {
+  font-size: var(--text-masthead);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+  min-width: 0;
+}
+
+/* Móviles muy estrechos (≤360px): el rótulo "PALADAR 3.2.1" baja de escala
+   para no desbordar la hoja interior (≈248px útiles en un viewport de 320px) */
+@media (max-width: 22.5em) {
+  .hero__name {
+    font-size: var(--text-masthead-compact);
+  }
+}
+
+.hero__setline {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent-strong);
+  padding-block: var(--space-2);
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+  width: min(100%, 30rem);
+  /* Si algún día parte en dos, que sea un corte parejo, no una línea larga
+     y un rabo corto */
+  text-wrap: balance;
+}
+
+/* El setline es largo (31 caracteres): escala cuerpo y espaciado de forma fluida
+   para que quepa en UNA línea en todo el rango de teléfonos (360–430px). Ambos
+   extremos del clamp son pasos documentados de la escala. */
+@media (max-width: 30em) {
+  .hero__setline {
+    font-size: clamp(0.75rem, 3.2vw, 0.875rem);
+    letter-spacing: 0.08em;
+  }
+}
+
+.hero__lead {
+  text-align: center;
+  max-width: 46ch;
+  margin-inline: auto;
+  font-size: var(--text-md);
+  color: var(--color-ink);
+}
+
+.hero__stamps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+/* Móviles estrechos: menos aire entre sellos y botones */
+@media (max-width: 22.5em) {
+  .hero__stamps {
+    gap: var(--space-2);
+  }
+  .hero__actions {
+    gap: var(--space-3);
+  }
+}
+
+/* La primera acción, estampada: anillo terracota alrededor del WhatsApp */
+.hero__cta {
+  position: relative;
+}
+
+.hero__cta::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px dashed var(--color-accent);
+  border-radius: var(--radius-pill);
+  pointer-events: none;
+}
+
+.hero__hint {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  margin-top: var(--space-1);
+}
+
+/* --------------------------------------------------------------------------
+   La carta: líneas de menú con líderes punteados
+   -------------------------------------------------------------------------- */
+.carta.sheet {
+  padding-top: clamp(var(--space-5), 4vw, var(--space-8));
+}
+
+.carta__title {
+  text-align: center;
+  font-size: var(--text-xl);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.carta__rule {
+  width: 5rem;
+  margin: var(--space-3) auto var(--space-6);
+  border: 0;
+  border-top: 3px double var(--color-ink);
+}
+
+.menu-line {
+  display: grid;
+  /* minmax(0, …) evita que el contenido desborde la pista del grid */
+  grid-template-columns: 2.25rem 1.5rem minmax(0, 1fr);
+  gap: 0 var(--space-3);
+  padding-block: var(--space-4);
+  border-bottom: 1px dashed var(--color-ink-line);
+}
+
+.menu-line:last-of-type {
+  border-bottom: 0;
+}
+
+/* Pantallas muy estrechas: menos aire, líder acortado, meta puede bajar */
+@media (max-width: 22.5em) {
+  .menu-line {
+    gap: 0 var(--space-2);
+    padding-block: var(--space-3);
+  }
+  .menu-line__titlerow {
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+  }
+  .menu-line__leader {
+    display: none;
+  }
+}
+
+.menu-line__num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-md);
+  color: var(--color-accent-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-line__icon {
+  align-self: start;
+  margin-top: 3px;
+  color: var(--color-ink);
+}
+
+.menu-line__body {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.menu-line__titlerow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  min-width: 0;
+}
+
+.menu-line__title {
+  flex: 0 1 auto;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.menu-line__leader {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted var(--color-ink-line-strong);
+  transform: translateY(-0.3rem);
+}
+
+.menu-line__meta {
+  /* Encoje y envuelve su propio texto: nunca roba el ancho del título */
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.menu-line__meta--wa {
+  color: var(--color-ink-soft);
+}
+
+.menu-line__desc {
+  color: var(--color-ink-soft);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.menu-line__star {
+  color: var(--color-accent);
+  flex: none;
+  align-self: center;
+}
+
+/* Pie de la carta: cómo pedir */
+.carta__foot {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 3px double var(--color-ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.carta__foot p {
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  max-width: 42ch;
+}
+
+/* --------------------------------------------------------------------------
+   La casa: texto + lista de garantías selladas
+   -------------------------------------------------------------------------- */
+.lacasa__grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 56em) {
+  .lacasa__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-10);
+    align-items: start;
+  }
+}
+
+.lacasa__text {
+  display: grid;
+  gap: var(--space-4);
+  font-size: var(--text-md);
+}
+
+.lacasa__text p {
+  color: var(--color-ink);
+}
+
+.garantias {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: var(--border-hair);
+  border-radius: var(--radius-md);
+  background: var(--color-sheet);
+  box-shadow: var(--shadow-sheet);
+}
+
+.garantias__item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px dashed var(--color-ink-line);
+}
+
+.garantias__item:last-child {
+  border-bottom: 0;
+}
+
+.garantias__check {
+  color: var(--color-accent);
+  margin-top: 4px;
+}
+
+.garantias__item h3 {
+  font-size: var(--text-base);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.garantias__item p {
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+  margin-top: var(--space-1);
+}
+
+/* --------------------------------------------------------------------------
+   Galería
+   -------------------------------------------------------------------------- */
+.gallery-grid {
+  display: grid;
+  /* Una columna en móviles estrechos, dos desde 24em, tres desde 40em */
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 24em) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 40em) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gallery-tile {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  background: var(--color-sheet);
+  border: 2px solid var(--color-ink-line-strong);
+  border-radius: var(--radius-sm);
+  cursor: zoom-in;
+  overflow: hidden;
+  text-align: left;
+  transition: transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) linear,
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.gallery-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sheet);
+}
+
+.gallery-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery-tile__caption {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  border-top: 1px dashed var(--color-ink-line);
+}
+
+.gallery-tile__note {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-xs);
+  color: var(--color-ink-soft);
+}
+
+.gallery__note {
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Contacto + mapa
+   -------------------------------------------------------------------------- */
+.contacto__grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 56em) {
+  .contacto__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-10);
+    align-items: start;
+  }
+}
+
+.contacto__canales {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.canal {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px dashed var(--color-ink-line);
+}
+
+.canal__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xs);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.canal__numero {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  color: var(--color-ink);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.canal__numero span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.canal__numero:hover {
+  color: var(--color-wa-strong);
+}
+
+.canal__numero svg {
+  color: var(--color-wa-strong);
+}
+
+.canal__altos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.canal__altos a {
+  font-weight: 600;
+}
+
+.mapa-frame {
+  border: 2px solid var(--color-ink-line-strong);
+  border-radius: var(--radius-sm);
+  padding: 5px;
+  background: var(--color-sheet);
+  box-shadow: var(--shadow-sheet);
+}
+
+.mapa-frame iframe {
+  width: 100%;
+  height: 20rem;
+  border: 0;
+  border-radius: 2px;
+  filter: saturate(0.92);
+}
+
+.mapa-fallback {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.horario-block {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  background: var(--color-sheet);
+  border: var(--border-hair);
+  border-radius: var(--radius-md);
+}
+
+.horario-block dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+}
+
+/* Móviles estrechos: el bloque de horario apila etiqueta y valor */
+@media (max-width: 22.5em) {
+  .horario-block dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+  .horario-block dd {
+    margin-bottom: var(--space-2);
+  }
+  .horario-block dd:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.horario-block dt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+.horario-block dd {
+  margin: 0;
+  font-weight: 600;
+}

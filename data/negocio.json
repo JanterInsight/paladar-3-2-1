@@ -1,0 +1,146 @@
+{
+  "negocio": {
+    "nombre": "Paladar 3.2.1",
+    "tipo": "Paladar",
+    "lema": "Comida criolla y más, en Guanabacoa",
+    "zona": "Guanabacoa, La Habana"
+  },
+  "contacto": {
+    "whatsapp": {
+      "numero": "+53 5 9753413",
+      "numeroWa": "5359753413",
+      "enlace": "https://wa.me/5359753413",
+      "etiqueta": "WhatsApp principal"
+    },
+    "contactosAlternos": [
+      { "numero": "+53 77955188", "numeroWa": "5377955188", "enlace": "https://wa.me/5377955188" },
+      { "numero": "+53 77957365", "numeroWa": "5377957365", "enlace": "https://wa.me/5377957365" },
+      { "numero": "+53 77975826", "numeroWa": "5377975826", "enlace": "https://wa.me/5377975826" }
+    ],
+    "email": null,
+    "redes": {
+      "facebook": null,
+      "instagram": null,
+      "telegram": null
+    }
+  },
+  "ubicacion": {
+    "direccion": "Guanabacoa, La Habana",
+    "direccionCompleta": "Guanabacoa, La Habana, Cuba",
+    "mapaEmbed": "https://maps.google.com/maps?q=Guanabacoa%2C%20La%20Habana%2C%20Cuba&z=15&output=embed",
+    "mapaEnlace": "https://www.google.com/maps/search/?api=1&query=Guanabacoa%2C%20La%20Habana%2C%20Cuba"
+  },
+  "horario": {
+    "resumen": "Abierto todos los días",
+    "detalle": "11:00 a.m. – 10:00 p.m.",
+    "jsonld": "Mo-Su 11:00-22:00"
+  },
+  "servicios": [
+    {
+      "id": "criolla",
+      "numero": "01",
+      "icono": "criolla",
+      "titulo": "Comida criolla",
+      "descripcion": "Lo de siempre, como en casa: la sazón criolla de todos los días, al punto.",
+      "meta": "Especialidad de la casa",
+      "destacado": true
+    },
+    {
+      "id": "italiana",
+      "numero": "02",
+      "icono": "italiana",
+      "titulo": "Cocina italiana",
+      "descripcion": "Clásicos italianos, pastas y salsas para cuando apetece otro sabor.",
+      "meta": "Para compartir"
+    },
+    {
+      "id": "mexicana",
+      "numero": "03",
+      "icono": "mexicana",
+      "titulo": "Platos mexicanos",
+      "descripcion": "Lo picosito y lo sabroso de la cocina mexicana, bien servido.",
+      "meta": "Bien servido"
+    },
+    {
+      "id": "asiatica",
+      "numero": "04",
+      "icono": "asiatica",
+      "titulo": "Cocina asiática",
+      "descripcion": "Platos de oriente: arroces, salteados y sabores que sorprenden.",
+      "meta": "Sorprende"
+    },
+    {
+      "id": "carnes-mariscos",
+      "numero": "05",
+      "icono": "pescado",
+      "titulo": "Carnes y mariscos",
+      "descripcion": "Todo tipo de carnes y mariscos, preparados como te gustan.",
+      "meta": "A domicilio"
+    },
+    {
+      "id": "arroces-pizzas",
+      "numero": "06",
+      "icono": "pizza",
+      "titulo": "Arroces y pizzas",
+      "descripcion": "Arroces para todos los gustos y pizzas saliendo del horno.",
+      "meta": "A domicilio"
+    },
+    {
+      "id": "domicilio",
+      "numero": "07",
+      "icono": "domicilio",
+      "titulo": "Servicio a domicilio",
+      "descripcion": "Te lo llevamos a donde estés; el costo del envío depende de la lejanía de tu residencia.",
+      "meta": "Todos los días"
+    }
+  ],
+  "diferenciadores": [
+    {
+      "icono": "sarten",
+      "titulo": "Cinco cocinas en un solo lugar",
+      "descripcion": "Criolla, italiana, mexicana y asiática, más carnes y mariscos."
+    },
+    {
+      "icono": "domicilio",
+      "titulo": "A domicilio",
+      "descripcion": "Te lo llevamos a casa; el envío se ajusta a la lejanía."
+    },
+    {
+      "icono": "reloj",
+      "titulo": "Abierto todos los días",
+      "descripcion": "De 11:00 a.m. a 10:00 p.m., llueva o salga el sol."
+    },
+    {
+      "icono": "chispa",
+      "titulo": "Atención de paladar",
+      "descripcion": "Te atendemos directo, como en casa, por WhatsApp."
+    }
+  ],
+  "galeria": [
+    { "src": "assets/images/demo-1.svg", "alt": "Plato de comida criolla (imagen de referencia)", "titulo": "Comida criolla" },
+    { "src": "assets/images/demo-2.svg", "alt": "Plato de cocina italiana (imagen de referencia)", "titulo": "Cocina italiana" },
+    { "src": "assets/images/demo-3.svg", "alt": "Plato mexicano (imagen de referencia)", "titulo": "Platos mexicanos" },
+    { "src": "assets/images/demo-4.svg", "alt": "Plato de cocina asiática (imagen de referencia)", "titulo": "Cocina asiática" },
+    { "src": "assets/images/demo-5.svg", "alt": "Preparación de carnes (imagen de referencia)", "titulo": "Carnes" },
+    { "src": "assets/images/demo-6.svg", "alt": "Preparación de mariscos (imagen de referencia)", "titulo": "Mariscos" },
+    { "src": "assets/images/demo-7.svg", "alt": "Arroz preparado (imagen de referencia)", "titulo": "Arroces" },
+    { "src": "assets/images/demo-8.svg", "alt": "Pizza recién salida del horno (imagen de referencia)", "titulo": "Pizzas" },
+    { "src": "assets/images/demo-9.svg", "alt": "Servicio a domicilio (imagen de referencia)", "titulo": "A domicilio" }
+  ],
+  "seo": {
+    "titulo": "Paladar 3.2.1 — Comida criolla y más en Guanabacoa, La Habana",
+    "descripcion": "Paladar en Guanabacoa, La Habana: comida criolla, cocina italiana, platos mexicanos, cocina asiática, carnes, mariscos, arroces y pizzas. Servicio a domicilio. Abierto todos los días de 11:00 a.m. a 10:00 p.m.",
+    "url": "https://jantercaza.github.io/paladar-3-2-1/",
+    "ogImagen": "assets/images/demo-1.svg"
+  },
+  "notas": {
+    "fuenteDatos": "SPEC.md / informe_1.json (2026-12-01)",
+    "camposPendientes": [
+      "Persona a cargo",
+      "Email",
+      "Redes sociales (Facebook, Instagram, Telegram)",
+      "Fotos reales del negocio (son placeholders)",
+      "Precios"
+    ]
+  }
+}

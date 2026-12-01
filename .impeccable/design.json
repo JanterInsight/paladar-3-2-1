@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "title": "Design System: Paladar 3.2.1",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Terracota impresa",
+        "canonical": "#c24c1b",
+        "tonalRamp": ["#5c1f08", "#7e2d0d", "#a03b12", "#c24c1b", "#d9713f", "#e59a75", "#f0bda6", "#f9ded1"]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Terracota tinta",
+        "canonical": "#97380f",
+        "tonalRamp": ["#401203", "#661d05", "#7d2a0b", "#97380f", "#b04d16", "#c96e3a", "#e0a182", "#f2d6c8"]
+      },
+      "whatsapp": {
+        "role": "secondary",
+        "displayName": "Verde WhatsApp",
+        "canonical": "#14803c",
+        "tonalRamp": ["#062d14", "#0a4a22", "#0f5f2c", "#14803c", "#2b9c53", "#56b97c", "#8ed3ab", "#c3ead7"]
+      },
+      "whatsapp-strong": {
+        "role": "secondary",
+        "displayName": "Verde oscuro",
+        "canonical": "#0f6a30",
+        "tonalRamp": ["#04240f", "#07401b", "#0b5526", "#0f6a30", "#188543", "#3fa360", "#79c191", "#bde3ca"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#332014",
+        "tonalRamp": ["#170d07", "#22140c", "#2c1b12", "#332014", "#57422f", "#7d654f", "#a68d75", "#d1bda9"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Tinta suave",
+        "canonical": "#6d5443",
+        "tonalRamp": ["#2a1d15", "#3f2f24", "#543f31", "#6d5443", "#8b7160", "#a98f80", "#c8b6a9", "#e6dbd3"]
+      },
+      "ink-line": {
+        "role": "neutral",
+        "displayName": "Línea impresa",
+        "canonical": "#c9b394",
+        "tonalRamp": ["#4f412c", "#6d5b41", "#8f7c5f", "#c9b394", "#d8c6ac", "#e5d8c2", "#f0e7d6", "#faf5ec"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#f5ead4",
+        "tonalRamp": ["#4a3f30", "#655843", "#87765c", "#ad9c80", "#cdbda3", "#e3d4ba", "#f5ead4", "#fdf7ec"]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Hoja",
+        "canonical": "#fbf4e6",
+        "tonalRamp": ["#51452f", "#6b5d42", "#8d7f5f", "#b4a686", "#d2c4a5", "#e8dcc2", "#fbf4e6", "#fefaf2"]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Rojo error",
+        "canonical": "#a32c1c",
+        "tonalRamp": ["#3d1009", "#611a0e", "#832314", "#a32c1c", "#c04630", "#d4765f", "#e5a895", "#f3d8cf"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Masthead Montserrat 800", "purpose": "Solo el rótulo PALADAR 3.2.1; nunca baja de 2.5rem." },
+      "headline": { "displayName": "Título de sección Montserrat 800", "purpose": "Títulos de sección, clamp responsivo." },
+      "title": { "displayName": "Título medio Montserrat 700", "purpose": "Encabezados dentro de la hoja (MENÚ DEL PALADAR)." },
+      "body": { "displayName": "Cuerpo Inter 400", "purpose": "Párrafos y descripciones, medida ≤ 62ch." },
+      "label": { "displayName": "Sello Montserrat 700", "purpose": "Sellos, etiquetas y meta de menú; versalitas espaciadas." }
+    },
+    "shadows": [
+      { "name": "sheet", "value": "0 1px 2px rgb(51 32 20 / 0.08), 0 12px 28px -14px rgb(51 32 20 / 0.35)", "purpose": "Hoja elevada sobre el papel: hero, carta, formulario, marco del mapa." },
+      { "name": "stamp", "value": "0 1px 0 rgb(51 32 20 / 0.1), 0 6px 18px -8px rgb(51 32 20 / 0.4)", "purpose": "Acción estampada: botones de WhatsApp y botón flotante." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Única curva del sitio: entradas y estados." },
+      { "name": "hoja-cae", "value": "translateY(16px) → 0 con fade, 560ms", "purpose": "Momento de movimiento único al cargar: la hoja cae y las líneas de la carta entran escalonadas." },
+      { "name": "stamp-press", "value": "translateY(-2px) + sombra, 140ms", "purpose": "Hover/active de la acción de WhatsApp." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "<640px (móvil-first)" },
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "896px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "nav", "value": "960px (60em)" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón WhatsApp (primario)",
+      "kind": "button",
+      "refersTo": "button-whatsapp",
+      "description": "La única acción primaria del sitio; relleno verde WhatsApp, etiqueta blanca, glifo inline.",
+      "html": "<button class=\"ds-btn-wa\" type=\"button\">Escríbenos por WhatsApp</button>",
+      "css": ".ds-btn-wa { display:inline-flex; align-items:center; gap:.5rem; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.875rem; color:#fff; background:#14803c; border:2px solid transparent; border-radius:999px; padding:.8rem 1.35rem; cursor:pointer; box-shadow:0 1px 0 rgb(51 32 20/.1),0 6px 18px -8px rgb(20 128 60/.55); transition:transform .14s cubic-bezier(.22,1,.36,1),background-color .14s linear; } .ds-btn-wa:hover { background:#1a8f45; transform:translateY(-2px); } .ds-btn-wa:active { transform:translateY(0) scale(.98); } .ds-btn-wa:focus-visible { outline:3px solid #c24c1b; outline-offset:3px; }"
+    },
+    {
+      "name": "Botón tinta (secundario)",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Borde de tinta sobre papel; invierte al hover.",
+      "html": "<button class=\"ds-btn-ink\" type=\"button\">Pedir por WhatsApp</button>",
+      "css": ".ds-btn-ink { display:inline-flex; align-items:center; gap:.5rem; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.875rem; color:#332014; background:transparent; border:2px solid #332014; border-radius:999px; padding:.8rem 1.35rem; cursor:pointer; transition:background-color .14s linear,color .14s linear; } .ds-btn-ink:hover { background:#332014; color:#fbf4e6; } .ds-btn-ink:focus-visible { outline:3px solid #c24c1b; outline-offset:3px; }"
+    },
+    {
+      "name": "Enlace ghost",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Solo subrayado terracota para acciones de baja prioridad.",
+      "html": "<a class=\"ds-link-ghost\" href=\"#\">Ver las fotos</a>",
+      "css": ".ds-link-ghost { font-family:'Montserrat',sans-serif; font-weight:700; font-size:.875rem; color:#97380f; text-decoration:underline; text-underline-offset:4px; } .ds-link-ghost:hover { text-decoration-thickness:2px; } .ds-link-ghost:focus-visible { outline:3px solid #c24c1b; outline-offset:3px; }"
+    },
+    {
+      "name": "Sello (chip)",
+      "kind": "chip",
+      "refersTo": "chip-stamp",
+      "description": "Etiqueta estampada: lavado terracota, borde 2px, versalitas espaciadas, rotación leve.",
+      "html": "<span class=\"ds-stamp\">Abierto todos los días</span>",
+      "css": ".ds-stamp { display:inline-flex; align-items:center; gap:.5rem; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.75rem; letter-spacing:.09em; text-transform:uppercase; color:#97380f; background:rgb(194 76 27/.07); border:2px solid #c24c1b; border-radius:4px; padding:.4rem .7rem; transform:rotate(-1.5deg); }"
+    },
+    {
+      "name": "Hoja (tarjeta)",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Borde de tinta 2px con trama impresa interior; la unidad de superficie del sitio.",
+      "html": "<div class=\"ds-sheet\"><h3 class=\"ds-sheet__title\">Menú del paladar</h3></div>",
+      "css": ".ds-sheet { position:relative; background:#fbf4e6; border:2px solid #332014; border-radius:4px; padding:clamp(1.25rem,4vw,2.5rem); box-shadow:0 1px 2px rgb(51 32 20/.08),0 12px 28px -14px rgb(51 32 20/.35); } .ds-sheet::before { content:\"\"; position:absolute; inset:5px; border:1px dashed #c9b394; border-radius:2px; pointer-events:none; } .ds-sheet__title { font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.75rem; text-align:center; letter-spacing:.14em; text-transform:uppercase; }"
+    },
+    {
+      "name": "Línea de menú",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Unidad de contenido: número tabular, icono, título, líder punteado, estrella opcional y meta.",
+      "html": "<div class=\"ds-menu-line\"><span class=\"ds-menu-line__num\">01</span><div class=\"ds-menu-line__body\"><div class=\"ds-menu-line__titlerow\"><h4 class=\"ds-menu-line__title\">Comida criolla</h4><span class=\"ds-menu-line__leader\"></span><span class=\"ds-menu-line__meta\">Especialidad de la casa</span></div><p class=\"ds-menu-line__desc\">Lo de siempre, como en casa.</p></div></div>",
+      "css": ".ds-menu-line { display:grid; grid-template-columns:2.25rem 1fr; gap:0 .75rem; padding:1rem 0; border-bottom:1px dashed #c9b394; } .ds-menu-line__num { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.125rem; color:#c24c1b; font-variant-numeric:tabular-nums; } .ds-menu-line__titlerow { display:flex; align-items:baseline; gap:.75rem; } .ds-menu-line__title { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.375rem; letter-spacing:-.01em; margin:0; } .ds-menu-line__leader { flex:1; min-width:1.5rem; border-bottom:2px dotted #a68c66; transform:translateY(-.3rem); } .ds-menu-line__meta { font-family:'Montserrat',sans-serif; font-weight:700; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:#6d5443; } .ds-menu-line__desc { font-size:.875rem; color:#6d5443; margin:.25rem 0 0; }"
+    },
+    {
+      "name": "Campo de formulario",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "Formulario impreso: solo línea inferior, sin cajas; error y foco en línea.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field__label\" for=\"d-n\">Nombre</label><input id=\"d-n\" class=\"ds-field__input\" type=\"text\" placeholder=\"Tu nombre\"><span class=\"ds-field__error\">Escribe tu nombre.</span></div>",
+      "css": ".ds-field { display:grid; gap:.5rem; } .ds-field__label { font-family:'Montserrat',sans-serif; font-weight:700; font-size:.875rem; } .ds-field__input { width:100%; font:inherit; color:#332014; background:transparent; border:0; border-bottom:2px solid #a68c66; border-radius:0; padding:.55rem .2rem; } .ds-field__input::placeholder { color:#6d5443; opacity:.75; } .ds-field__input:focus { outline:none; border-bottom-color:#c24c1b; background:rgb(194 76 27/.05); } .ds-field__input:focus-visible { outline:3px solid #c24c1b; outline-offset:3px; } .ds-field__error { display:none; color:#a32c1c; font-size:.875rem; font-weight:700; } .ds-field.has-error .ds-field__error { display:block; } .ds-field.has-error .ds-field__input { border-bottom-color:#a32c1c; }"
+    },
+    {
+      "name": "Mosaico de galería",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Tile con borde, imagen 4/3 y filete punteado del caption; abre el lightbox.",
+      "html": "<button class=\"ds-tile\" type=\"button\"><span class=\"ds-tile__caption\">Comida criolla<span>Foto de referencia</span></span></button>",
+      "css": ".ds-tile { display:grid; padding:0; background:#fbf4e6; border:2px solid #a68c66; border-radius:4px; cursor:zoom-in; overflow:hidden; text-align:left; transition:transform .14s cubic-bezier(.22,1,.36,1),border-color .14s linear; } .ds-tile:hover { transform:translateY(-3px); border-color:#c24c1b; } .ds-tile__caption { display:grid; gap:2px; padding:.75rem; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.875rem; border-top:1px dashed #c9b394; } .ds-tile__caption span { font-family:'Inter',sans-serif; font-weight:400; font-size:.75rem; color:#6d5443; }"
+    },
+    {
+      "name": "Cabecera sticky",
+      "kind": "nav",
+      "refersTo": "sheet",
+      "description": "Franja de papel al 92% con filete discontinuo inferior; sombra cálida al bajar.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\">Paladar 3.2.1</a><nav class=\"ds-nav\"><a href=\"#\">La carta</a><a href=\"#\">Fotos</a></nav></header>",
+      "css": ".ds-header { position:sticky; top:0; z-index:100; background:rgb(245 234 212/.92); backdrop-filter:saturate(1.1) blur(6px); border-bottom:2px dashed #c9b394; } .ds-brand { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.125rem; color:#332014; text-decoration:none; } .ds-nav { display:flex; gap:1.5rem; } .ds-nav a { font-family:'Montserrat',sans-serif; font-weight:600; font-size:.875rem; color:#332014; text-decoration:none; border-bottom:2px solid transparent; } .ds-nav a:hover { color:#97380f; border-bottom-color:#c24c1b; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Menú de Papel",
+    "overview": "The site is the paladar's own printed paper menu: cheap warm paper, printed ink, dotted leaders, stamped chips and cut lines. It is a restaurant page that behaves like the artifact a Cuban paladar actually has on its tables — a sheet where you read what's cooked, when it's open, and how to order. Photography is deliberately absent from the first viewport (the gallery carries labeled reference illustrations until the business's real photos arrive); typography, rules and the WhatsApp stamp carry the persuasion. The palette is one ink family (deep warm brown) over one warm paper ground, with a brief-pinned terracotta accent. The only green on the entire site — the WhatsApp green — lives on the actions that open a chat.",
+    "keyCharacteristics": [
+      "Paper ground, never white (#f5ead4), sheets in #fbf4e6.",
+      "One accent (terracotta) for numbering, stamps, stars and rules; one green, reserved for WhatsApp.",
+      "Menu lines with dotted leaders replace the icon-card grid.",
+      "Dashed cut lines and double rules separate sections, like a printed ticket.",
+      "Montserrat sets every display/label moment; Inter only reads body copy."
+    ],
+    "rules": [
+      { "name": "The One Green Rule", "body": "Green exists on this site only where a WhatsApp chat opens. If a green pixel is not a WhatsApp action, it is a defect.", "section": "colors" },
+      { "name": "The Ink-and-Paper Rule", "body": "No pure white #ffffff and no pure black #000000. Surfaces are paper (#fbf4e6/#f5ead4), text is ink (#332014). The footer is ink-dark; it is the only dark region.", "section": "colors" },
+      { "name": "The Numbered-Line Rule", "body": "The carta is a numbered menu list with leaders — never a grid of equal icon cards. Content that grows gains a line, not a card.", "section": "typography" }
+    ],
+    "dos": [
+      "Do keep every surface in the paper family: #fbf4e6 for raised sheets, #f5ead4 for the ground.",
+      "Do reserve green strictly for WhatsApp actions (fill #14803c, white text).",
+      "Do use #97380f whenever terracotta carries small text.",
+      "Do draft new content as menu lines or list rows with dashed rules, matching the carta pattern.",
+      "Do theme every browser surface from the palette (selection, caret, placeholder, scrollbar, focus ring).",
+      "Do keep the primary WhatsApp action reachable in the first viewport, the header, the carta foot, the contact section, and the floating button."
+    ],
+    "donts": [
+      "Don't introduce a second accent, a gradient, or glass/blur decoration.",
+      "Don't use pure white or pure black; ink and paper only.",
+      "Don't fall back to a uniform grid of icon-title-text cards for services or features.",
+      "Don't put photography above the fold while the reference-illustration gallery stands in for real photos.",
+      "Don't hard offset shadows or zero-blur halos — depth is warm and soft.",
+      "Don't replace the drawn icon set with emoji or system glyphs."
+    ]
+  }
+}
